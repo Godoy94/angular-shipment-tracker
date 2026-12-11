@@ -1,12 +1,13 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { ThemeService } from './core/theme.service';
 
 @Component({
   imports: [RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.scss',
-  templateUrl: './app.html',
+  template: '<router-outlet />',
 })
 export class App {
-  protected readonly title = signal('angular-shipment-tracker');
+  // Inicializa o tema salvo antes da primeira renderização
+  private readonly theme = inject(ThemeService);
 }

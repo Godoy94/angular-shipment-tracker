@@ -1,1 +1,112 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light;
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface-2: #f1f4f9;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #5b6779;
+  --primary: #1d4ed8;
+  --primary-2: #0ea5e9;
+  --primary-soft: #e0eaff;
+  --track: #e5e9f2;
+  --success: #15803d;
+  --danger: #b91c1c;
+  --warn: #b45309;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --st-postado-bg: #eef2f7; --st-postado-fg: #475569;
+  --st-transito-bg: #e0ecff; --st-transito-fg: #1d4ed8;
+  --st-saiu-bg: #ede9fe; --st-saiu-fg: #6d28d9;
+  --st-entregue-bg: #dcfce7; --st-entregue-fg: #15803d;
+  --st-ocorrencia-bg: #fee2e2; --st-ocorrencia-fg: #b91c1c;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b1120;
+  --surface: #111a2e;
+  --surface-2: #18233b;
+  --border: #243250;
+  --text: #e5eaf3;
+  --muted: #9aa7bd;
+  --primary: #60a5fa;
+  --primary-2: #38bdf8;
+  --primary-soft: #1b2d52;
+  --track: #22304d;
+  --success: #4ade80;
+  --danger: #f87171;
+  --warn: #fbbf24;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+
+  --st-postado-bg: #1e293b; --st-postado-fg: #cbd5e1;
+  --st-transito-bg: #172a52; --st-transito-fg: #93c5fd;
+  --st-saiu-bg: #2a2152; --st-saiu-fg: #c4b5fd;
+  --st-entregue-bg: #123524; --st-entregue-fg: #86efac;
+  --st-ocorrencia-bg: #3f1d24; --st-ocorrencia-fg: #fca5a5;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); }
+
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--primary) 60%, transparent); outline-offset: 2px; }
+
+.muted { color: var(--muted); }
+
+.sr-only {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+  padding: 0.55rem 1rem; border-radius: 0.55rem; border: 1px solid transparent;
+  font: inherit; font-weight: 600; font-size: 0.9rem; cursor: pointer; text-decoration: none;
+  transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  &:active { transform: translateY(1px); }
+  &:disabled { opacity: 0.6; cursor: not-allowed; }
+}
+.btn--primary { background: var(--primary); color: #fff; &:hover:not(:disabled) { filter: brightness(1.08); } }
+:root[data-theme='dark'] .btn--primary { color: #0b1120; }
+.btn--ghost { background: var(--surface); color: var(--text); border-color: var(--border); &:hover:not(:disabled) { background: var(--surface-2); } }
+.btn--danger { background: var(--danger); color: #fff; }
+.btn--danger-ghost { background: transparent; color: var(--danger); border-color: color-mix(in srgb, var(--danger) 40%, transparent); }
+.btn--sm { padding: 0.3rem 0.65rem; font-size: 0.8rem; }
+.btn--block { width: 100%; }
+
+.field { display: grid; gap: 0.3rem; }
+.field label { font-size: 0.85rem; font-weight: 600; }
+.field input, .field select {
+  width: 100%; padding: 0.55rem 0.7rem; border-radius: 0.5rem; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font: inherit; font-size: 0.95rem;
+}
+.field input[aria-invalid='true'], .field select[aria-invalid='true'] { border-color: var(--danger); }
+
+.error { color: var(--danger); font-size: 0.8rem; }
+
+.alert {
+  padding: 0.8rem 1rem; border-radius: 0.6rem; margin-bottom: 1rem; display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;
+}
+.alert--error { background: var(--st-ocorrencia-bg); color: var(--st-ocorrencia-fg); }
+.alert--warn { background: #fef3c7; color: #92400e; }
+:root[data-theme='dark'] .alert--warn { background: #3b2f12; color: #fcd34d; }

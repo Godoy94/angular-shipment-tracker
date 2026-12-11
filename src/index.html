@@ -1,11 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <title>AngularShipmentTracker</title>
+  <title>RotaLog · Rastreamento de entregas</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RotaLog: rastreamento e gestão de entregas e encomendas para logística, feito com Angular, standalone components e Signals.">
+  <meta name="theme-color" content="#1d4ed8">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <script>
+    // Aplica o tema salvo antes da primeira pintura para evitar flash
+    try {
+      var t = localStorage.getItem('angular-shipment-tracker:theme');
+      if (t !== 'dark' && t !== 'light') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
 </head>
 <body>
   <app-root></app-root>
