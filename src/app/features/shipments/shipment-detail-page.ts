@@ -1,6 +1,6 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApiService, apiErrorMessage } from '../../core/api.service';
@@ -95,10 +95,10 @@ const FLOW: ShipmentStatus[] = ['postado', 'em_transito', 'saiu_para_entrega', '
               <button type="button" class="btn btn--primary btn--block" (click)="advance()" [disabled]="busy()">
                 {{ busy() ? 'Atualizando...' : 'Simular próxima atualização' }}
               </button>
-              <form class="manual" (ngSubmit)="applyManual()">
+              <form class="manual" [formGroup]="manualForm" (ngSubmit)="applyManual()">
                 <div class="field">
                   <label for="novo-status">Novo status</label>
-                  <select id="novo-status" [formControl]="manualStatus">
+                  <select id="novo-status" formControlName="status">
                     @for (st of nextStatuses(); track st) {
                       <option [value]="st">{{ statusLabels[st] }}</option>
                     }
@@ -106,7 +106,7 @@ const FLOW: ShipmentStatus[] = ['postado', 'em_transito', 'saiu_para_entrega', '
                 </div>
                 <div class="field">
                   <label for="obs">Observação (opcional)</label>
-                  <input id="obs" type="text" [formControl]="note" maxlength="120" placeholder="Ex.: endereço não localizado" />
+                  <input id="obs" type="text" formControlName="note" maxlength="120" placeholder="Ex.: endereço não localizado" />
                 </div>
                 <button type="submit" class="btn btn--ghost btn--block" [disabled]="busy()">Registrar atualização</button>
               </form>
@@ -186,6 +186,7 @@ export class ShipmentDetailPage {
 
   readonly manualStatus = new FormControl<ShipmentStatus>('em_transito', { nonNullable: true });
   readonly note = new FormControl('', { nonNullable: true });
+  readonly manualForm = new FormGroup({ status: this.manualStatus, note: this.note });
 
   readonly nextStatuses = computed(() => {
     const s = this.shipment();

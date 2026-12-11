@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
-import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ApiService, apiErrorMessage } from '../../core/api.service';
@@ -23,12 +23,12 @@ import { Timeline } from '../../shared/timeline';
       <h1>Onde está o seu pedido?</h1>
       <p class="hero__text">Digite o código de rastreio para acompanhar cada etapa da entrega.</p>
 
-      <form class="search" (ngSubmit)="submit()" role="search" novalidate>
+      <form class="search" [formGroup]="searchForm" (ngSubmit)="submit()" role="search" novalidate>
         <label for="codigo-rastreio" class="sr-only">Código de rastreio</label>
         <input
           id="codigo-rastreio"
           type="text"
-          [formControl]="codeCtrl"
+          formControlName="code"
           placeholder="Ex.: NX123456789BR"
           autocomplete="off"
           maxlength="15"
@@ -129,6 +129,7 @@ export class TrackingPage {
   private readonly router = inject(Router);
 
   readonly codeCtrl = new FormControl('', { nonNullable: true, validators: [Validators.required, trackingCodeValidator] });
+  readonly searchForm = new FormGroup({ code: this.codeCtrl });
   readonly result = signal<Shipment | null>(null);
   readonly loading = signal(false);
   readonly notFound = signal(false);

@@ -1,24 +1,31 @@
 import { TestBed } from '@angular/core/testing';
+import { RouterTestingHarness } from '@angular/router/testing';
 import { App } from './app';
+import { provideTestApi } from './testing/test-providers';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-    })
-      .compileComponents();
+      providers: [provideTestApi()],
+    }).compileComponents();
   });
 
-  it('should create the app', () => {
+  it('cria o componente raiz', () => {
     const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, angular-shipment-tracker');
+  it('renderiza o layout com o menu principal', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    const el = harness.routeNativeElement as HTMLElement;
+    expect(el.querySelector('.brand')?.textContent).toContain('RotaLog');
+    expect(el.querySelectorAll('nav a').length).toBe(4);
+  });
+
+  it('mostra a página 404 para rotas desconhecidas', async () => {
+    const harness = await RouterTestingHarness.create('/nao-existe');
+    expect((harness.routeNativeElement as HTMLElement).textContent).toContain('404');
   });
 });
